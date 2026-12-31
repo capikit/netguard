@@ -1,9 +1,11 @@
-// Package netguard is the one way out to the network for connections that
-// somebody who uses a tool can point at an address: a registry to pull from, an
-// HTTP step, a database, a Docker host, what a container reaches and so on. It refuses addresses of the server itself and of its private
-// surroundings, so nobody can use the program to reach what only the server
-// can reach (its own API on loopback, the cloud's metadata service,
-// other services on the LAN).
+// Package netguard is the way out to addresses that people choose.
+//
+// Somebody who uses a program can point it at an address: a registry to pull
+// from, an HTTP step, a database, what a container reaches and so on. This
+// package refuses the addresses of the server itself and of its private
+// surroundings, so nobody can use the program to reach what only the server can
+// reach (its own API on loopback, the cloud's metadata service, other services
+// on the LAN).
 //
 // The check runs on the resolved address at connect time (net.Dialer.Control),
 // so a name that resolves to a refused address, a name whose DNS answer
